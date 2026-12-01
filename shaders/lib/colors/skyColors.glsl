@@ -54,7 +54,11 @@
         vec3 dayMiddleSkyColor = mix(noonMiddleSkyColor, sunsetMiddleSkyColor, invNoonFactor2);
         vec3 dayDownSkyColor   = mix(noonDownSkyColor, sunsetDownSkyColor, invNoonFactor2);
 
-        vec3 lunarEventSkyFactor = pow(moonSizeSmooth / 20, SUPER_MOON_INFLUENCE) * saturateColors(moonColorSmooth / maxAll(moonColorSmooth), LUNAR_EVENT_SKY_SATURATION);        
+        #ifdef MOD_ENHANCEDCELESTIALS
+            vec3 lunarEventSkyFactor = pow(moonSizeSmooth / 20, SUPER_MOON_INFLUENCE) * saturateColors(moonColorSmooth / maxAll(moonColorSmooth), LUNAR_EVENT_SKY_SATURATION);
+        #else
+            const vec3 lunarEventSkyFactor = vec3(1.0);
+        #endif
         vec3 nightColFactor      = lunarEventSkyFactor * 0.9 * vec3(0.07, 0.14, 0.24) * (1.0 - 0.5 * rainFactor) + skyColor + 0.4 * rainFactor * sandstormM;
         vec3 nightUpSkyColor     = pow(nightColFactor, vec3(0.90)) * 0.45;
         vec3 nightMiddleSkyColor = sqrt(nightUpSkyColor) * 0.65;

@@ -63,7 +63,11 @@
         vec3 dayLightColor   = mix(sunsetClearLightColor, noonClearLightColor, noonFactorDM);
         vec3 dayAmbientColor = mix(sunsetClearAmbientColor, noonClearAmbientColor, noonFactorDM);
 
-        vec3 lunarEventFactor  = pow(moonSizeSmooth / 20, SUPER_MOON_INFLUENCE) * saturateColors(moonColorSmooth / maxAll(moonColorSmooth), LUNAR_EVENT_LIGHTING_SATURATION);        
+        #ifdef MOD_ENHANCEDCELESTIALS
+            vec3 lunarEventFactor = pow(moonSizeSmooth / 20, SUPER_MOON_INFLUENCE) * saturateColors(moonColorSmooth / maxAll(moonColorSmooth), LUNAR_EVENT_LIGHTING_SATURATION);
+        #else
+            const vec3 lunarEventFactor = vec3(1.0);
+        #endif
         vec3 clearLightColor   = mix(lunarEventFactor * nightClearLightColor, dayLightColor, sunVisibility2);
         vec3 clearAmbientColor = mix(lunarEventFactor * nightClearAmbientColor, dayAmbientColor, sunVisibility2);
 
